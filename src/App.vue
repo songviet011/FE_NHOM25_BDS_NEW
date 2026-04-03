@@ -1,23 +1,18 @@
 <template>
-  <router-view></router-view>
+  <component :is="layout">
+      <router-view></router-view>
+  </component>
 </template>
 
 <script>
+const default_layout = "default";
 export default {
-  name: "App",
+  computed: {
+    layout() {
+      return (this.$route.meta.layout || default_layout) + "-layout";
+    },
+  },
 };
 </script>
-
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body,
-html {
-  background-color: #0f1419;
-  color: #e5e7eb;
-}
 </style>
